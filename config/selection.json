@@ -1,0 +1,220 @@
+{
+  "split": "development",
+  "data_version": "chang-v1-5111d7562a54b6472be0b0cb3d07403f750ad05fc3298fed0c384bc987dba72a",
+  "rule": {
+    "min_valid_fraction": 0.85,
+    "min_mean_confidence": 0.5,
+    "max_step_px": 25,
+    "max_step_ratio": 6.0,
+    "epipolar_error_px": 2.0,
+    "sync_improvement_px": 1.0,
+    "sync_improvement_fraction": 0.5,
+    "max_shift_frames": 3
+  },
+  "fixed_order": [
+    {
+      "name": "scan_frame_offset",
+      "params": {
+        "max_shift_frames": 3
+      }
+    },
+    {
+      "name": "inspect_keypoints",
+      "params": {
+        "camera": "both"
+      }
+    }
+  ],
+  "selection_evidence": {
+    "manifest_sha256": "f7396f3ae872e87b40baca8247ba0db9e9396da3bbb6d0176799738cae1d7c3b",
+    "references_sha256": "b75d720808848e9f730aedc72976ff156b602f2605a8503645c7480d703f91d9",
+    "tools_sha256": "090685956824edaffb480b42c8713a2b460df02d4ef6bdc9131c40b58905c184",
+    "mock_identity": {
+      "model_id": "integration-only-rule-based-stand-in",
+      "revision": "fixture-v1",
+      "quantization": "none",
+      "backend": "python-mock",
+      "device": "cpu",
+      "generation": {
+        "max_new_tokens": 256,
+        "temperature": 0.0,
+        "seed": 7506
+      },
+      "is_mock": true,
+      "is_local": true
+    },
+    "rule_grid": [
+      {
+        "max_step_px": 10,
+        "n": 8,
+        "correct": 8,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 15,
+        "n": 8,
+        "correct": 8,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 20,
+        "n": 8,
+        "correct": 8,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 25,
+        "n": 8,
+        "correct": 8,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 30,
+        "n": 8,
+        "correct": 7,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 35,
+        "n": 8,
+        "correct": 7,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "max_step_px": 40,
+        "n": 8,
+        "correct": 7,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      }
+    ],
+    "fixed_order_grid": [
+      {
+        "fixed_order": [
+          {
+            "name": "scan_frame_offset",
+            "params": {
+              "max_shift_frames": 3
+            }
+          },
+          {
+            "name": "check_calibration",
+            "params": {
+              "window": "all"
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 6,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "fixed_order": [
+          {
+            "name": "scan_frame_offset",
+            "params": {
+              "max_shift_frames": 3
+            }
+          },
+          {
+            "name": "inspect_keypoints",
+            "params": {
+              "camera": "both"
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 7,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "fixed_order": [
+          {
+            "name": "check_calibration",
+            "params": {
+              "window": "all"
+            }
+          },
+          {
+            "name": "scan_frame_offset",
+            "params": {
+              "max_shift_frames": 3
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 6,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "fixed_order": [
+          {
+            "name": "check_calibration",
+            "params": {
+              "window": "all"
+            }
+          },
+          {
+            "name": "inspect_keypoints",
+            "params": {
+              "camera": "both"
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 1,
+        "normal_false_positive_count": 0,
+        "abstention_count": 7
+      },
+      {
+        "fixed_order": [
+          {
+            "name": "inspect_keypoints",
+            "params": {
+              "camera": "both"
+            }
+          },
+          {
+            "name": "scan_frame_offset",
+            "params": {
+              "max_shift_frames": 3
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 7,
+        "normal_false_positive_count": 0,
+        "abstention_count": 0
+      },
+      {
+        "fixed_order": [
+          {
+            "name": "inspect_keypoints",
+            "params": {
+              "camera": "both"
+            }
+          },
+          {
+            "name": "check_calibration",
+            "params": {
+              "window": "all"
+            }
+          }
+        ],
+        "n": 8,
+        "correct": 1,
+        "normal_false_positive_count": 0,
+        "abstention_count": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=20mm,right=20mm,top=19mm,bottom=19mm,headheight=13pt]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Diagnosing Dual-Camera Pose Faults with Two Checks},pdfauthor={DASE7506 project team; report integration by Yaxing Zhang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small DASE7506 \quad Dual-camera pose diagnostics \hfill Workshop paper \quad}
+\newcommand{\figcap}[2]{\par{\small\textbf{Figure #1.} #2\par}}
+\newcommand{\tablecap}[2]{\par{\small\textbf{Table #1.} #2\par}}
+\newcommand{\reproductionpath}{github.com/Henrystation/DASE7506-Dual-Camera-Reproduction}
+\IfFileExists{formal-results.tex}{\newcommand{\replaytablenumber}{5}}{\newcommand{\replaytablenumber}{3}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small DASE7506 \quad Workshop paper \quad 9 December 2026}\\[.65em]
+{\LARGE\bfseries Diagnosing Dual-Camera Pose Faults with Two Checks}\\[.42em]
+{\large Evidence replay and the cost of adaptive inspection}\\[.6em]
+{\normalsize DASE7506 project team \quad $\cdot$ \quad Report integration by Yaxing Zhang}
+\end{center}
+\par\addvspace{5.5mm}
+\noindent\begin{minipage}{\linewidth}
+{\large\bfseries Abstract\par}
+\vspace{1.2mm}
+\fontsize{10}{12.2}\selectfont
+When dual-camera knee measurements disagree, can a model use feedback to select a more informative second check? We compared adaptive, fixed-order and single-hypothesis policies with the same local Qwen3.5-9B model. All three scored 8/8 on each of two synthetic development sets. On each set, the adaptive policy stopped after one check on the two timing faults and used the same second check as the fixed policy on the other six clips. Mean checks fell from 2.00 to 1.75, while mean diagnosis time increased from 7.40 to 10.32 seconds on the primary set and from 6.75 to 11.09 seconds on the second. Independent replay reproduced all 88 cited checks from the 48 final development predictions.
+
+\smallskip
+{\hyphenpenalty=10000
+\IfFileExists{formal-abstract.tex}{\input{formal-abstract.tex}}{An independent held-out evaluation is pending.}
+\enspace\mbox{\href{https://\reproductionpath}{\underline{Code repository}}}.\par}
+\end{minipage}
+\par\addvspace{2mm}
+
+\section{Task and study design}
+A discontinuity in a measured knee angle can follow a timing offset, incorrect camera parameters, or a local tracking fault. The fourth outcome is a normal clip. The controller receives the two joint streams, timestamps and calibration, then may spend up to two tool calls. It returns a diagnosis with cited check IDs or abstains. We ask whether feedback improves attribution at this fixed budget, and what it costs in model calls and elapsed time.
+
+Each synthetic clip contains 60 frames at 30\,Hz, with hip, knee and ankle projected into two undistorted $640\times480$ views. Each source motion produces four clips with the same camera rig. One remains normal. The other three change right-stream pairing, recorded right-camera translation, or one camera's knee measurements. The latter category includes displacement and dropout. Injection labels and source IDs live in a separate reference file. The scorer joins it to saved predictions by case ID.
+
+\begin{center}\small
+\begin{tabular}{lccccc}
+\hline
+Development set & Seed & Speed & Rigs & Source motions & Clips per class\\
+\hline
+Primary & 7506 & $1.0\times$ & 2 standard & 2 & 2\\
+Extra & 7508 & $1.5\times$ & 2 wide & 2 & 2\\
+\hline
+\end{tabular}
+\end{center}
+\tablecap{1}{The two sets have disjoint case, source-motion and rig IDs. Both use the same generator.}
+
+\section{Inspection under a fixed budget}
+The offset tool tests $k=-3,\ldots,+3$. It pairs left frame $i$ with right frame $i+k$ and measures the mean symmetric point-to-epipolar-line distance in pixels. Every candidate uses the same supported joints and frames. The calibration tool measures geometric consistency over a requested time window. The keypoint tool measures visibility, confidence and adjacent-frame displacement independently for each camera and joint.
+
+\includegraphics[width=\linewidth]{figures/development-workflow.png}
+\figcap{1}{A tool call returns measured evidence and consumes one unit of budget. A rejected submission can trigger one further model request. The scorer receives the reference only after the verdict is saved.}
+
+\newpage
+\section{Methods and scoring}
+The rules baseline first checks both cameras' keypoints, then scans offsets if needed. Fixed-order Qwen scans first and inspects both cameras second. Adaptive Qwen maintains ranked candidate causes and can stop when the first measurement supports a diagnosis. The single-hypothesis variant limits the same adaptive controller to one candidate. All model variants share a measurement-based gate. An unsupported proposed label can be returned to the model with the measured conflict. A second unsupported proposal becomes an abstention. The gate itself never selects a replacement label.
+
+Thresholds and the fixed tool order were chosen on primary development data. A timing diagnosis requires a nonzero shift, a best residual at most 2\,px and a reduction of at least 1\,px and 50\%. A jump must exceed both 25\,px and six times the median step. A valid fraction below 0.85 or mean confidence below 0.5 also supports a keypoint fault. The fixed-order choice used a deterministic stand-in during selection. All results for the three Qwen policies below use the actual open-weight model.
+
+The archived development runs used Qwen3.5-9B Q4\_K\_M, llama.cpp b8185 and an RTX 4070 Laptop GPU. Generation was greedy, with seed 7506 and up to 256 new tokens per request. The fixed policy allowed two model requests, the adaptive policies four. We re-scored archived predictions with the evaluation team's code and independently ran cited tools on the observations. Accuracy includes abstentions and failed predictions in its denominator. A normal false positive means a normal clip was assigned a fault.
+
+\section{Development results}
+\includegraphics[width=\linewidth]{figures/development-cost.png}
+\figcap{2}{Each bar covers eight cases. The three model policies use archived per-case GPU-run timings. Rules ran on the report machine's CPU. Wall time includes summary, checks and decisions. Loading, warm-up, file writes, scoring and replay are excluded.}
+
+Every final method correctly classified 2/2 cases in each class in each set. Each had 0/2 normal false positives, 0/8 abstentions and 0/8 invalid records. Active used 14 checks per set versus 16 for fixed. It made 22 model requests per set, versus 11 on primary and 10 on extra for fixed. Mean primary input/output tokens per clip were 5,936/237 for active and 5,014/145 for fixed.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\hline
+Primary development, correct / 8 & Active & Fixed & Single hypothesis\\
+\hline
+Historical controller & 4/8 & 3/8 & 0/8\\
+First evidence gate (v1) & 6/8 & 5/8 & 6/8\\
+Shared gate with one review (v2) & 8/8 & 8/8 & 8/8\\
+\hline
+\end{tabular}
+\end{center}
+\tablecap{2}{The historical single-hypothesis controller abstained on all eight clips. The v1 controller abstained on two, three and two. Prompt and controller revisions changed together. Their individual effects are unresolved.}
+
+Primary model load took 3.340\,s and extra load 3.256\,s. Sampled peak dedicated GPU memory for the server process was 5,416.96\,MiB in each run. In v2, fixed requested a review on three primary and two extra cases. Single-hypothesis requested one per set, and active requested none.
+
+\newpage
+\section{What the traces establish}
+\textbf{Time offset.} The reference for \texttt{case-c2bdb4966fcc3525} delays the right stream by two frames. Active v2 cited only \texttt{check\_1}. Its scan gave a clear gain and a near-zero residual at $k=+2$. We reconstructed the plot from the individual frame and joint observations. For all seven shifts, the pooled per-frame errors and pair counts matched the recorded tool result.
+
+\includegraphics[width=\linewidth]{figures/development-offset.png}
+\figcap{3}{The same 54 left frames (3--56) and three joints contribute 162 joint pairs per shift. Both curves use the same pixel metric on the same frame support. Right frame $i+2$ recovers the correspondence.}
+
+\textbf{Calibration error.} In \texttt{case-c120234991d21fc2}, only the recorded right-camera vertical translation changed ($+0.052$\,m). The historical active model saw a best shift of $+2$ and called it a timing fault with one check still available. The scan replayed exactly, including the weak gain and high remaining error. The failure arose in interpreting the evidence and stopping early. The v2 model measured both cameras' joints before attributing the persistent residual to calibration.
+
+\includegraphics[width=\linewidth]{figures/development-calibration.png}
+\figcap{4}{The scan curve is magnified around 10\,px. Every candidate remains well above the 2\,px tolerance. The second v2 check found all six camera/joint tracks complete, with a maximum step of 3.88\,px. The historical and v2 costs are per-case controller wall times.}
+
+\textbf{A second failure mechanism.} The original rules called \texttt{case-e597961f9cdfdd64} normal. The right-camera left knee jumped 27.89\,px at frame 13, against a 1.48\,px median. The old 40\,px threshold suppressed the evidence even though the sixfold criterion passed. The selected 25\,px setting caught the drift. Both original cited measurements replayed. This error arose in the decision threshold, even with the appropriate tool already selected.
+
+\IfFileExists{formal-results.tex}{\newpage\input{formal-results.tex}}{}
+\newpage
+\section{Independent verification and scope}
+We validated both development releases and replayed those predictions using pinned tool and evaluation code. The evaluator reproduced the team's per-case CSVs using the archived GPU times and token counts. A CPU run supplied the rules baseline. The auditor matched cited check IDs to their original names and arguments, then compared status, structure and measurements. The five detailed audits used absolute tolerance $10^{-8}$ and relative tolerance $10^{-9}$.
+
+\begin{center}\small
+\begin{tabular}{lrrrl}
+\hline
+Replay population & Predictions & Cited checks & Matched & Original evidence\\
+\hline
+Final Qwen, primary & 24 & 44 & 44 & archived v2\\
+Final Qwen, extra & 24 & 44 & 44 & archived v2\\
+Historical + first-pass Qwen, primary & 48 & 68 & 68 & archived older controllers\\
+Rules, primary + extra & 16 & 28 & 28 & fresh CPU capture\\
+\hline
+\end{tabular}
+\end{center}
+\tablecap{\replaytablenumber}{All 112 development predictions matched their recorded input, tool and configuration hashes. In two separate historical rule examples, the input and tool hashes and all four cited measurements matched. Their original frozen configuration was unavailable for verification.}
+
+Model replays used the recorded Windows CRLF tool file and rule replays used its LF counterpart. The v2 runs used a working tree with uncommitted changes. Their archived source snapshots, configuration and prediction hashes identify those runs.
+
+\textbf{Limits.} Four clips share each source trajectory. The extra set changes seed, speed and rigs together. Shared thresholds and the small number of motions limit conclusions about model reasoning. The archived development rule and GPU measurements came from different machines. The synthetic faults isolate individual changes. Assessing attribution accuracy in real RTMPose footage would require independent fault labels.
+
+\section{Conclusion}
+On both development sets, the adaptive policy saved two checks by stopping after the offset scan on the two timing faults. Both policies inspected both cameras' keypoints on the remaining six clips, with identical arguments. Both scored 8/8 on each set, and the adaptive policy took longer. \IfFileExists{formal-conclusion.tex}{\input{formal-conclusion.tex}}{The development results establish early stopping on clear timing faults. A held-out evaluation is needed to test whether feedback improves second-check selection.}
+
+\section{Contributions, sources and AI assistance}
+Junxin Wang (Henry) implemented and documented the three measurements. Yuan Chang generated motions, projections, fault injections and split checks. Nailin Wang implemented the local-model controller, its evidence gate and GPU runs. Hongbo Wang developed the rules, parameter selection, evaluation and per-case scoring tables. Yaxing Zhang independently replayed evidence, analyzed the failure modes and integrated the figures and report.
+
+Codex assisted with the report scripts, tests, reproducibility checks, plotting and drafting. Numerical claims can be checked against the accompanying per-case scores, evidence audits and frame-level data.
+
+\subsection*{Project sources}
+{\small\setlength{\parskip}{.32em}
+The identifiers below document the team's original source and execution records. See the public \href{https://\reproductionpath/blob/main/README.md}{repository README} and \href{https://\reproductionpath/tree/main/evidence}{evidence archive}.\par
+[1] Y. Chang. Synthetic data, injected faults and split validation. Release 84cc74b.\par
+[2] J. Wang. Common-support frame-offset measurement and sign convention. Release 9df7f35.\par
+[3] J. Wang. Calibration-window and keypoint-quality measurements. Release 9df7f35.\par
+[4] H. Wang. Rule selection, fixed order and paired development review. Release b80d1aa.\par
+[5] N. Wang. Evidence-gated controller and CUDA development runs. Archive 2bdf018.\par
+[6] N. Wang. Primary and extra predictions, configurations and source snapshots. Archive 2bdf018.\par
+[7] N. Wang. Historical controller predictions and run metadata. Execution revision 64c5f9c.\par}
+\end{document}

@@ -1,0 +1,393 @@
+{
+  "denominator": 40,
+  "budget": 2,
+  "formal": true,
+  "rates_are_fractions": true,
+  "evidence_replay_performed": true,
+  "split_audit": {
+    "performed": true,
+    "source_overlap": [],
+    "unseen_test_rigs": [
+      "test-standard-1",
+      "test-standard-2",
+      "test-standard-3"
+    ],
+    "case_id_overlap": []
+  },
+  "methods": {
+    "rule": {
+      "n": 40,
+      "correct": 34,
+      "accuracy": 0.85,
+      "per_class": {
+        "normal": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "sync_offset": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6
+        },
+        "calibration_mismatch": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "keypoint_fault": {
+          "n": 10,
+          "correct": 8,
+          "accuracy": 0.8
+        }
+      },
+      "normal_false_positive_count": 0,
+      "normal_false_positive_rate": 0.0,
+      "abstention_count": 4,
+      "abstention_rate": 0.1,
+      "normal_abstention_count": 0,
+      "invalid_count": 0,
+      "issue_counts": {},
+      "elapsed_ms": {
+        "observed_n": 40,
+        "mean": 26.67040249943966,
+        "median": 24.990650039399043,
+        "p95_nearest_rank": 41.79569997359067
+      },
+      "tool_calls": {
+        "observed_n": 40,
+        "total": 72,
+        "mean": 1.8
+      },
+      "model_calls": {
+        "observed_n": 40,
+        "total": 0,
+        "mean": 0
+      },
+      "input_tokens": {
+        "observed_n": 40,
+        "total": 0,
+        "mean": 0
+      },
+      "output_tokens": {
+        "observed_n": 40,
+        "total": 0,
+        "mean": 0
+      }
+    },
+    "fixed": {
+      "n": 40,
+      "correct": 32,
+      "accuracy": 0.8,
+      "per_class": {
+        "normal": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "sync_offset": {
+          "n": 10,
+          "correct": 4,
+          "accuracy": 0.4
+        },
+        "calibration_mismatch": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "keypoint_fault": {
+          "n": 10,
+          "correct": 8,
+          "accuracy": 0.8
+        }
+      },
+      "normal_false_positive_count": 0,
+      "normal_false_positive_rate": 0.0,
+      "abstention_count": 6,
+      "abstention_rate": 0.15,
+      "normal_abstention_count": 0,
+      "invalid_count": 1,
+      "issue_counts": {
+        "run_error": 1
+      },
+      "elapsed_ms": {
+        "observed_n": 40,
+        "mean": 26014.115550005226,
+        "median": 26527.245450008195,
+        "p95_nearest_rank": 43902.056900027674
+      },
+      "tool_calls": {
+        "observed_n": 40,
+        "total": 80,
+        "mean": 2
+      },
+      "model_calls": {
+        "observed_n": 40,
+        "total": 58,
+        "mean": 1.45
+      },
+      "input_tokens": {
+        "observed_n": 40,
+        "total": 211732,
+        "mean": 5293.3
+      },
+      "output_tokens": {
+        "observed_n": 40,
+        "total": 6291,
+        "mean": 157.275
+      }
+    },
+    "active": {
+      "n": 40,
+      "correct": 34,
+      "accuracy": 0.85,
+      "per_class": {
+        "normal": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "sync_offset": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6
+        },
+        "calibration_mismatch": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "keypoint_fault": {
+          "n": 10,
+          "correct": 8,
+          "accuracy": 0.8
+        }
+      },
+      "normal_false_positive_count": 0,
+      "normal_false_positive_rate": 0.0,
+      "abstention_count": 4,
+      "abstention_rate": 0.1,
+      "normal_abstention_count": 0,
+      "invalid_count": 0,
+      "issue_counts": {},
+      "elapsed_ms": {
+        "observed_n": 40,
+        "mean": 41036.491642500914,
+        "median": 36104.01959999581,
+        "p95_nearest_rank": 72682.6023000176
+      },
+      "tool_calls": {
+        "observed_n": 40,
+        "total": 74,
+        "mean": 1.85
+      },
+      "model_calls": {
+        "observed_n": 40,
+        "total": 125,
+        "mean": 3.125
+      },
+      "input_tokens": {
+        "observed_n": 40,
+        "total": 289121,
+        "mean": 7228.025
+      },
+      "output_tokens": {
+        "observed_n": 40,
+        "total": 10686,
+        "mean": 267.15
+      }
+    }
+  },
+  "paired": {
+    "rule->fixed": {
+      "n": 40,
+      "newly_correct": 0,
+      "regressed": 2,
+      "both_correct": 32,
+      "both_wrong": 6,
+      "case_ids": {
+        "newly_correct": [],
+        "regressed": [
+          "case-132129e4a44b1c51",
+          "case-38bb265992660859"
+        ],
+        "both_correct": [
+          "case-023994b0df38c076",
+          "case-0727f220b3dae519",
+          "case-0cde794f549b690b",
+          "case-11ca835d04c7e015",
+          "case-1aae8b15ceb1b85c",
+          "case-1bd83abc68e9813c",
+          "case-1d8b6d64f650361e",
+          "case-1f04ad22575f7c79",
+          "case-3a8be17b13c6095d",
+          "case-40260db83a817685",
+          "case-416df304e8cacf9e",
+          "case-50de9031419d7040",
+          "case-61cf8947ec2d4d1b",
+          "case-68951ef4adc2804a",
+          "case-7040202ddc21883f",
+          "case-707ff66cbb835ee3",
+          "case-72b832ca9d0a3eb5",
+          "case-74b568baa65bd8bd",
+          "case-7e5ac2fb44093fc1",
+          "case-84f46b105764b889",
+          "case-8f6b906ca3d90ab0",
+          "case-993ff482a32b70ec",
+          "case-99559c1ccf63d09e",
+          "case-9e48aef39b0bfb84",
+          "case-a0c53f25e16cccd9",
+          "case-aa2779e095ccca9b",
+          "case-c15a3c0f7132e03f",
+          "case-c8d711c6813e5416",
+          "case-d61133e95149677c",
+          "case-eacde15abd61ee84",
+          "case-eb9ab96cb33b23f1",
+          "case-fdd53968f53b0bd7"
+        ],
+        "both_wrong": [
+          "case-098760dd3dd163b3",
+          "case-4a56393a5b09df42",
+          "case-4c23ffc0efb4cdc9",
+          "case-c8f368e7be57da39",
+          "case-fb840e01538414ed",
+          "case-fbbacc4ef95dd337"
+        ]
+      },
+      "comparable": true,
+      "comparability_issues": []
+    },
+    "rule->active": {
+      "n": 40,
+      "newly_correct": 0,
+      "regressed": 0,
+      "both_correct": 34,
+      "both_wrong": 6,
+      "case_ids": {
+        "newly_correct": [],
+        "regressed": [],
+        "both_correct": [
+          "case-023994b0df38c076",
+          "case-0727f220b3dae519",
+          "case-0cde794f549b690b",
+          "case-11ca835d04c7e015",
+          "case-132129e4a44b1c51",
+          "case-1aae8b15ceb1b85c",
+          "case-1bd83abc68e9813c",
+          "case-1d8b6d64f650361e",
+          "case-1f04ad22575f7c79",
+          "case-38bb265992660859",
+          "case-3a8be17b13c6095d",
+          "case-40260db83a817685",
+          "case-416df304e8cacf9e",
+          "case-50de9031419d7040",
+          "case-61cf8947ec2d4d1b",
+          "case-68951ef4adc2804a",
+          "case-7040202ddc21883f",
+          "case-707ff66cbb835ee3",
+          "case-72b832ca9d0a3eb5",
+          "case-74b568baa65bd8bd",
+          "case-7e5ac2fb44093fc1",
+          "case-84f46b105764b889",
+          "case-8f6b906ca3d90ab0",
+          "case-993ff482a32b70ec",
+          "case-99559c1ccf63d09e",
+          "case-9e48aef39b0bfb84",
+          "case-a0c53f25e16cccd9",
+          "case-aa2779e095ccca9b",
+          "case-c15a3c0f7132e03f",
+          "case-c8d711c6813e5416",
+          "case-d61133e95149677c",
+          "case-eacde15abd61ee84",
+          "case-eb9ab96cb33b23f1",
+          "case-fdd53968f53b0bd7"
+        ],
+        "both_wrong": [
+          "case-098760dd3dd163b3",
+          "case-4a56393a5b09df42",
+          "case-4c23ffc0efb4cdc9",
+          "case-c8f368e7be57da39",
+          "case-fb840e01538414ed",
+          "case-fbbacc4ef95dd337"
+        ]
+      },
+      "comparable": true,
+      "comparability_issues": []
+    },
+    "fixed->active": {
+      "n": 40,
+      "newly_correct": 2,
+      "regressed": 0,
+      "both_correct": 32,
+      "both_wrong": 6,
+      "case_ids": {
+        "newly_correct": [
+          "case-132129e4a44b1c51",
+          "case-38bb265992660859"
+        ],
+        "regressed": [],
+        "both_correct": [
+          "case-023994b0df38c076",
+          "case-0727f220b3dae519",
+          "case-0cde794f549b690b",
+          "case-11ca835d04c7e015",
+          "case-1aae8b15ceb1b85c",
+          "case-1bd83abc68e9813c",
+          "case-1d8b6d64f650361e",
+          "case-1f04ad22575f7c79",
+          "case-3a8be17b13c6095d",
+          "case-40260db83a817685",
+          "case-416df304e8cacf9e",
+          "case-50de9031419d7040",
+          "case-61cf8947ec2d4d1b",
+          "case-68951ef4adc2804a",
+          "case-7040202ddc21883f",
+          "case-707ff66cbb835ee3",
+          "case-72b832ca9d0a3eb5",
+          "case-74b568baa65bd8bd",
+          "case-7e5ac2fb44093fc1",
+          "case-84f46b105764b889",
+          "case-8f6b906ca3d90ab0",
+          "case-993ff482a32b70ec",
+          "case-99559c1ccf63d09e",
+          "case-9e48aef39b0bfb84",
+          "case-a0c53f25e16cccd9",
+          "case-aa2779e095ccca9b",
+          "case-c15a3c0f7132e03f",
+          "case-c8d711c6813e5416",
+          "case-d61133e95149677c",
+          "case-eacde15abd61ee84",
+          "case-eb9ab96cb33b23f1",
+          "case-fdd53968f53b0bd7"
+        ],
+        "both_wrong": [
+          "case-098760dd3dd163b3",
+          "case-4a56393a5b09df42",
+          "case-4c23ffc0efb4cdc9",
+          "case-c8f368e7be57da39",
+          "case-fb840e01538414ed",
+          "case-fbbacc4ef95dd337"
+        ]
+      },
+      "comparable": true,
+      "comparability_issues": []
+    }
+  },
+  "file_issue_count": 0,
+  "formal_artifacts": {
+    "freeze_sha256": "a2581875a51e13993165517a284fee386a7a6c1373af690c2fa6cd915b54bb20",
+    "run_manifest_sha256": "d52ab25f150a9792941fa5e5b91b91a629461bac23f8e33918480ba1678b182c",
+    "model_signature": "5a11ab24292630091b6c45386e913049c946c91a2a07f3181c48686e39f9ec45"
+  },
+  "sources": {
+    "references_sha256": "5b906214543861d697c435cd5a5d8564d2bd19354ceab0ad8bf77ff9e4e872ec",
+    "prediction_sha256": {
+      "rule": "0d3e3c0db5890911902f8ecb7dd70955ea19f0747d2d685b91bfea9c817d2458",
+      "fixed": "97280563c3da60a0d8e98d4b60f98003b0fbccc52bd6d845ebf2beae8866bd66",
+      "active": "9fd434a6c2930fa64993b8cc3b6b45d9424a34181449fee60bb72b780bd74760"
+    },
+    "manifest_sha256": "286ce752b55108819f4327d280b4494e4bea3ba54c926ddff3540da4bc6072c7"
+  },
+  "valid_run": false,
+  "mock_model_detected": false
+}

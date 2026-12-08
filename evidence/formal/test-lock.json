@@ -1,0 +1,40 @@
+{
+  "data_version": "chang-v1-ff2a4c3efc1bb5fb947bff63ad8ff0db9fffc38c3d89ca85f342fcbf74eaaa9e",
+  "disjoint_case_ids_source_ids_rig_ids_and_physical_extrinsics_from": {
+    "extra": "ecad53782ddd25c7d6fecb651748e33321c70e394a3dcf00c8e1efe9bedd6171",
+    "primary": "f7396f3ae872e87b40baca8247ba0db9e9396da3bbb6d0176799738cae1d7c3b"
+  },
+  "generation_plan_sha256": "323e5eba67d1f6cc9b2c4da9615f7ee28945b23430a42ad43ecf78543c23bf6d",
+  "generator_commit": "84cc74bf10b21613f52c4a0cebf121ebb8ddb823",
+  "locked_utc": "2026-12-08T17:32:07.660225+00:00",
+  "observation_files": 40,
+  "observations_manifest_sha256": "286ce752b55108819f4327d280b4494e4bea3ba54c926ddff3540da4bc6072c7",
+  "origin": "new independently seeded replacement; original Chang Yuan private candidate was unavailable",
+  "reference_and_seed_in_observations_directory": false,
+  "test_references_sha256": "5b906214543861d697c435cd5a5d8564d2bd19354ceab0ad8bf77ff9e4e872ec",
+  "validation": {
+    "cases": 40,
+    "data_version": "chang-v1-ff2a4c3efc1bb5fb947bff63ad8ff0db9fffc38c3d89ca85f342fcbf74eaaa9e",
+    "keypoint_modes": [
+      "drift",
+      "dropout"
+    ],
+    "label_counts": {
+      "calibration_mismatch": 10,
+      "keypoint_fault": 10,
+      "normal": 10,
+      "sync_offset": 10
+    },
+    "rigs": 3,
+    "shift_frames": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3
+    ],
+    "sources": 10,
+    "split": "test"
+  }
+}

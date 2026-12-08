@@ -1,0 +1,253 @@
+{
+  "configuration": {
+    "budget": 2,
+    "controller": "pose_diagnostics.agent:run_model",
+    "controller_settings": {
+      "epipolar_error_px": 2.0,
+      "max_step_px": 25.0,
+      "max_step_ratio": 6.0,
+      "min_mean_confidence": 0.5,
+      "min_valid_fraction": 0.85,
+      "semantic_guard": true,
+      "sync_improvement_fraction": 0.5,
+      "sync_improvement_px": 1.0
+    },
+    "fixed_order": [
+      {
+        "name": "scan_frame_offset",
+        "params": {
+          "max_shift_frames": 3
+        }
+      },
+      {
+        "name": "inspect_keypoints",
+        "params": {
+          "camera": "both"
+        }
+      }
+    ],
+    "local_model": {
+      "backend_commit": "2afcdb977",
+      "batch_size": 512,
+      "context_size": 8192,
+      "model_sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13",
+      "n_gpu_layers": 25,
+      "request_timeout_s": 600,
+      "startup_timeout_s": 300,
+      "threads": 8,
+      "ubatch_size": 128
+    },
+    "methods": [
+      "rule",
+      "fixed",
+      "active"
+    ],
+    "model_adapter": "pose_diagnostics.local_model:factory",
+    "model_identity": {
+      "backend": "llama.cpp-b8185",
+      "device": "cuda:0",
+      "generation": {
+        "enable_thinking": false,
+        "max_new_tokens": 256,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 7506,
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "is_local": true,
+      "is_mock": false,
+      "model_id": "lmstudio-community/Qwen3.5-9B-GGUF",
+      "quantization": "Q4_K_M",
+      "revision": "1379f25c6b505a3fc737bd7818cb09389cf807c1"
+    },
+    "purpose": "formal",
+    "rule": {
+      "epipolar_error_px": 2.0,
+      "max_shift_frames": 3,
+      "max_step_px": 25,
+      "max_step_ratio": 6.0,
+      "min_mean_confidence": 0.5,
+      "min_valid_fraction": 0.85,
+      "sync_improvement_fraction": 0.5,
+      "sync_improvement_px": 1.0
+    },
+    "warmup": true
+  },
+  "datasets": {
+    "development": {
+      "case_count": 8,
+      "data_version": "chang-v1-5111d7562a54b6472be0b0cb3d07403f750ad05fc3298fed0c384bc987dba72a",
+      "generation": {
+        "path": "data/development/generation.json",
+        "sha256": "361805756ebeb6b2e4fae57e0defa22320fb07ab051275720429008f6a6b8b7b"
+      },
+      "observation_manifest": {
+        "path": "data/development/manifest.json",
+        "sha256": "f7396f3ae872e87b40baca8247ba0db9e9396da3bbb6d0176799738cae1d7c3b"
+      },
+      "references": {
+        "path": "data/development/references.jsonl",
+        "sha256": "b75d720808848e9f730aedc72976ff156b602f2605a8503645c7480d703f91d9"
+      },
+      "rig_count": 2,
+      "source_count": 2
+    },
+    "development_extra": {
+      "case_count": 8,
+      "data_version": "chang-v1-c277483fe9ca6c8f7457473c0a8fd79ca1e69ed1b4126e9c5bf51873b97f8dc3",
+      "generation": {
+        "path": "data/development-extra/generation.json",
+        "sha256": "4f14c1ae3e7aec69a7cbd54bfb0867e07582471360e943673394cda065940d93"
+      },
+      "observation_manifest": {
+        "path": "data/development-extra/manifest.json",
+        "sha256": "ecad53782ddd25c7d6fecb651748e33321c70e394a3dcf00c8e1efe9bedd6171"
+      },
+      "references": {
+        "path": "data/development-extra/references.jsonl",
+        "sha256": "f13594af02d927d7be58c0e70f9c91f7379a9aef95eb4db59a42d13e74f6776b"
+      },
+      "rig_count": 2,
+      "source_count": 2
+    },
+    "development_reference_union": {
+      "construction": "Byte concatenation in the order listed",
+      "sha256": "fea451fde2663d279f99ec769a2c8896fa7a903b7eff29ca3e4a5cd172515b68",
+      "source_paths": [
+        "data/development/references.jsonl",
+        "data/development-extra/references.jsonl"
+      ]
+    },
+    "test": {
+      "case_count": 40,
+      "data_version": "chang-v1-ff2a4c3efc1bb5fb947bff63ad8ff0db9fffc38c3d89ca85f342fcbf74eaaa9e",
+      "generation": {
+        "path": "data/test/scoring/generation.json",
+        "sha256": "a05dd573ab3596937c7ca8fce42534e42ae58271a061387fe1814422027a6439"
+      },
+      "observation_manifest": {
+        "path": "data/test/observations/manifest.json",
+        "sha256": "286ce752b55108819f4327d280b4494e4bea3ba54c926ddff3540da4bc6072c7"
+      },
+      "references": {
+        "path": "data/test/scoring/references.jsonl",
+        "sha256": "5b906214543861d697c435cd5a5d8564d2bd19354ceab0ad8bf77ff9e4e872ec"
+      },
+      "rig_count": 3,
+      "source_count": 10
+    }
+  },
+  "kind": "portable archival provenance",
+  "original_run": {
+    "case_count": 40,
+    "code": {
+      "branch": "audit-verified",
+      "commit": "2bdf0187f8c84c016f1777d56d874914771ac439",
+      "dirty": false
+    },
+    "completed": true,
+    "configuration_sha256": "09c1c0d34347e910f8c4d62294f6d6178c03ca28b023eb3959be1face60dc0b4",
+    "controller": {
+      "dependencies_sha256": "7d42c4e8a91831bf5eed1a2ce1993f587e5743dd78d04138283628c716f8f80c",
+      "entry": "pose_diagnostics.agent:run_model",
+      "version": "evidence-guard-v2"
+    },
+    "created_utc": "2026-12-08T17:33:34.461140+00:00",
+    "development_selection_sha256": "c783205bc30c2d3fe1dedd5a871ef8f5aa6f877261b37431ef345ef03dd947eb",
+    "evaluator_summary_sha256": "a3e5eb96830dbbd7cd89321feb48ed6329c78f7a024799f91a049c43d42690d8",
+    "freeze_sha256": "a2581875a51e13993165517a284fee386a7a6c1373af690c2fa6cd915b54bb20",
+    "model_metadata": {
+      "backend": "llama.cpp-b8185",
+      "device": "cuda:0",
+      "generation": {
+        "enable_thinking": false,
+        "max_new_tokens": 256,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 7506,
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "is_local": true,
+      "is_mock": false,
+      "model_id": "lmstudio-community/Qwen3.5-9B-GGUF",
+      "quantization": "Q4_K_M",
+      "revision": "1379f25c6b505a3fc737bd7818cb09389cf807c1"
+    },
+    "model_signature": "5a11ab24292630091b6c45386e913049c946c91a2a07f3181c48686e39f9ec45",
+    "prediction_sha256": {
+      "active": "9fd434a6c2930fa64993b8cc3b6b45d9424a34181449fee60bb72b780bd74760",
+      "fixed": "97280563c3da60a0d8e98d4b60f98003b0fbccc52bd6d845ebf2beae8866bd66",
+      "rule": "0d3e3c0db5890911902f8ecb7dd70955ea19f0747d2d685b91bfea9c817d2458"
+    },
+    "purpose": "formal",
+    "run_manifest_sha256": "d52ab25f150a9792941fa5e5b91b91a629461bac23f8e33918480ba1678b182c",
+    "source_dependencies_sha256": {
+      "pose_diagnostics/__init__.py": "9b389ec1861bf58094dcffd32cf742edc211b5b584d705491e6339ad7beeafde",
+      "pose_diagnostics/agent.py": "dfa3afac90257f83c25de8f459a1d97060c3811e253d5ff84b40c9a1b494cded",
+      "pose_diagnostics/agent_batch.py": "20987d0a7ea60f5c9b64cf87830a46c92c8bce3df8cf681ab640bb1e94b6b815",
+      "pose_diagnostics/baselines.py": "e1d919694e3d85496c1536307c25dc7489928eba02fe6082032c75028086c762",
+      "pose_diagnostics/evaluate.py": "dae150f30cf4b409d190e8f81da1298a81c929cf4f9b25e3f488308dfad851f2",
+      "pose_diagnostics/evaluation_bridge.py": "384005c8326b2c6347959dc7a8e365dd95e5cb331e2850fa63c438766e4c9122",
+      "pose_diagnostics/evaluation_demo.py": "73aeaccbb6e1092b4242fe7efba1b521a80682aff43194ab9e45a351be5a277e",
+      "pose_diagnostics/evaluation_io.py": "408931014d598d98574d43169cf5f6e29a34c8222cba648f2497698496f081bc",
+      "pose_diagnostics/evidence.py": "2351a69e169a83f460451ff286c0d28d22e0505256830ee0c1378998ce8cab6b",
+      "pose_diagnostics/experiment.py": "1355f36fce9700c6f80e7a3e8be4ce6aa6b8c8e7cb84fe5c4df8ce591d96d226",
+      "pose_diagnostics/local_model.py": "5c01741d738fd5dcb5cd20784f41d8d07befe5a6a8acdaa7b83c3fe56da5d474",
+      "pose_diagnostics/tools.py": "090685956824edaffb480b42c8713a2b460df02d4ef6bdc9131c40b58905c184",
+      "scripts/team_cli.py": "843561f5b4ea9a17e6e09c123d6ab2f375ea77a4d0cea3b49c301db7a8ef9dff"
+    },
+    "tools_sha256": "090685956824edaffb480b42c8713a2b460df02d4ef6bdc9131c40b58905c184",
+    "weight_files_sha256": {
+      "Qwen3.5-9B-Q4_K_M.gguf": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13"
+    }
+  },
+  "resources": {
+    "backend_commit": "2afcdb977",
+    "backend_sha256": "a41e1f09439d7ccdd5f43acd53aa410eedadf17961765fb11a145242759a8167",
+    "environment": {
+      "logical_cpus": 32,
+      "platform": "Windows-10-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "python": "3.11.16"
+    },
+    "gpu_devices": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 616.64"
+    ],
+    "latency_definition": "per-case controller wall time, including summary/checks/model calls; excludes model load, warmup and JSONL writes",
+    "logical_cpus": 32,
+    "measurement": "Windows GPU Process Memory/Dedicated Usage summed for server PID; sampled ~1-2s; null when unavailable",
+    "model_load_ms": 7387.417899968568,
+    "model_sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13",
+    "model_startup_ms": 19997.287900012452,
+    "peak_gpu_memory_mb": 4346.87109375,
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.11.16",
+    "rss_measurement": "server OS lifetime peak working set queried at end and while running; excludes client",
+    "sampled_process_gpu_memory_mb": 4346.87109375,
+    "server_peak_rss_mb": 5693.01171875,
+    "tool_replay_count": 224,
+    "warmup": null,
+    "warmup_elapsed_ms": 15837.960099976044
+  },
+  "schema_version": 1,
+  "scope": "Path-neutral record derived from the completed CUDA freeze and run manifest. Their original bytes were retained locally; the recorded digests identify those originals. This document is not a runnable freeze or an original manifest.",
+  "scoring_evidence": {
+    "prediction_rows": 120,
+    "replayed_citations": 224,
+    "summary_path": "evidence/formal/scores/summary.json",
+    "valid_run": false
+  },
+  "source_revisions": {
+    "dataset": "84cc74bf10b21613f52c4a0cebf121ebb8ddb823",
+    "evaluation": "b80d1aac32a9bc46d9751fa99f1107a2b7b36c2d",
+    "main": "8921613b294b9d880fae97bfd4c77bdf2aa1f695",
+    "model_controller": "2bdf0187f8c84c016f1777d56d874914771ac439",
+    "report_base": "ef35a8dcffb35e22bc69abeb9b4fa5645ee02a79",
+    "tools": "9df7f35e5aa23f7656548c6b5a44cf773e02aa05"
+  }
+}

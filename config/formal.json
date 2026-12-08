@@ -1,0 +1,86 @@
+{
+  "purpose": "formal",
+  "controller": "pose_diagnostics.agent:run_model",
+  "controller_settings": {
+    "semantic_guard": true,
+    "min_valid_fraction": 0.85,
+    "min_mean_confidence": 0.5,
+    "max_step_px": 25.0,
+    "max_step_ratio": 6.0,
+    "epipolar_error_px": 2.0,
+    "sync_improvement_px": 1.0,
+    "sync_improvement_fraction": 0.5
+  },
+  "fixed_order": [
+    {
+      "name": "scan_frame_offset",
+      "params": {
+        "max_shift_frames": 3
+      }
+    },
+    {
+      "name": "inspect_keypoints",
+      "params": {
+        "camera": "both"
+      }
+    }
+  ],
+  "budget": 2,
+  "methods": [
+    "rule",
+    "fixed",
+    "active"
+  ],
+  "model_adapter": "pose_diagnostics.local_model:factory",
+  "model_identity": {
+    "model_id": "lmstudio-community/Qwen3.5-9B-GGUF",
+    "revision": "1379f25c6b505a3fc737bd7818cb09389cf807c1",
+    "quantization": "Q4_K_M",
+    "backend": "llama.cpp-b8185",
+    "device": "cuda:0",
+    "generation": {
+      "max_new_tokens": 256,
+      "temperature": 0.0,
+      "seed": 7506,
+      "top_p": 1.0,
+      "top_k": 0,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "enable_thinking": false
+    },
+    "is_mock": false,
+    "is_local": true
+  },
+  "local_model": {
+    "model_file": "models/Qwen3.5-9B-Q4_K_M.gguf",
+    "model_sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13",
+    "server_exe": ".runtime/llama-b8185/llama-server.exe",
+    "backend_commit": "2afcdb977",
+    "n_gpu_layers": 25,
+    "context_size": 8192,
+    "batch_size": 512,
+    "ubatch_size": 128,
+    "threads": 8,
+    "startup_timeout_s": 300,
+    "request_timeout_s": 600,
+    "log_dir": "outputs/model-runtime"
+  },
+  "warmup": true,
+  "weight_files": [
+    {
+      "path": "../models/Qwen3.5-9B-Q4_K_M.gguf",
+      "sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13"
+    }
+  ],
+  "rule": {
+    "min_valid_fraction": 0.85,
+    "min_mean_confidence": 0.5,
+    "max_step_px": 25,
+    "max_step_ratio": 6.0,
+    "epipolar_error_px": 2.0,
+    "sync_improvement_px": 1.0,
+    "sync_improvement_fraction": 0.5,
+    "max_shift_frames": 3
+  },
+  "development_selection_file": "selection.json"
+}

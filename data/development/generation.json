@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "generator_version": "chang-v1",
+  "split": "development",
+  "seed": 7506,
+  "speed_scale": 1.0,
+  "rig_set": "standard",
+  "source_count": 2,
+  "fps": 30,
+  "frames": 60,
+  "image_size_px": [
+    640,
+    480
+  ],
+  "world_axes": "left camera frame: x right, y down, z forward; metres",
+  "projection": "undistorted pinhole, X_cam = R X_world + t_m; image origin top left"
+}

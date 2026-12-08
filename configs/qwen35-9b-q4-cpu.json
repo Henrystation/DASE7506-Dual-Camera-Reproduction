@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "model_id": "lmstudio-community/Qwen3.5-9B-GGUF",
+    "revision": "1379f25c6b505a3fc737bd7818cb09389cf807c1",
+    "quantization": "Q4_K_M",
+    "backend": "llama.cpp-b8185",
+    "device": "cpu",
+    "generation": {
+      "max_new_tokens": 256,
+      "temperature": 0.0,
+      "seed": 7506,
+      "top_p": 1.0,
+      "top_k": 0,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "enable_thinking": false
+    },
+    "is_mock": false,
+    "is_local": true
+  },
+  "model_file": "models/Qwen3.5-9B-Q4_K_M.gguf",
+  "model_sha256": "cd76ec205963b3b33350093e6904d9de16c4e666fd104e1f632d25c7f15f2a13",
+  "server_exe": ".runtime/llama-b8185-cpu/llama-server.exe",
+  "backend_commit": "2afcdb977",
+  "n_gpu_layers": 0,
+  "context_size": 8192,
+  "threads": 8,
+  "startup_timeout_s": 300,
+  "request_timeout_s": 600
+}

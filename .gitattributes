@@ -1,0 +1,9 @@
+* text=auto eol=lf
+data/** -text
+evidence/** -text
+pose_diagnostics/*.py -text
+scripts/team_cli.py -text
+config/selection.json -text
+*.pdf -text
+*.png -text
+development_archive/** -text

@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-12-08T17:32:05.575161+00:00",
+  "development_manifest_sha256": {
+    "extra": "ecad53782ddd25c7d6fecb651748e33321c70e394a3dcf00c8e1efe9bedd6171",
+    "primary": "f7396f3ae872e87b40baca8247ba0db9e9396da3bbb6d0176799738cae1d7c3b"
+  },
+  "generator_commit": "84cc74bf10b21613f52c4a0cebf121ebb8ddb823",
+  "generator_files_sha256": {
+    "dataset.py": "98e062e1c0e6dd8d3bc045190993c9dd97715f5c4b5c3e0b42f089b4545eb963",
+    "dataset_validation.py": "94951883ec4bc0b7a3398c385ef243e2c04fb7a6a3ab9a3101f22355157fa62a",
+    "synthesis.py": "bc70a6a7d27f1c33382c9273432da50f952b407159e07ab64f46cb2d31d4c608"
+  },
+  "origin": "new independently seeded replacement; original Chang Yuan private candidate was unavailable",
+  "sampling": "single system-random 63-bit seed selected before test generation, no trial or reroll",
+  "settings": {
+    "rig_set": "standard",
+    "seed": 9717462242841587,
+    "speed_scale": 1.0,
+    "split": "test"
+  }
+}

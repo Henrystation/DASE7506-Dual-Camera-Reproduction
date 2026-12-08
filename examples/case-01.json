@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case_id": "example-01",
+  "cameras": {"left":{"K":[[800,0,320],[0,800,240],[0,0,1]],"R":[[1,0,0],[0,1,0],[0,0,1]],"t_m":[0,0,0]},"right":{"K":[[800,0,320],[0,800,240],[0,0,1]],"R":[[1,0,0],[0,1,0],[0,0,1]],"t_m":[-0.8,0,0]}},
+  "streams": {
+    "left": [
+      {"time_s":0.0,"keypoints":{"left_hip":{"xy_px":[290.73171,126.82927],"confidence":1.0},"left_knee":{"xy_px":[294.32099,198.51852],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.033333,"keypoints":{"left_hip":{"xy_px":[288.99262,129.43789],"confidence":1.0},"left_knee":{"xy_px":[295.88592,199.10537],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.066667,"keypoints":{"left_hip":{"xy_px":[284.11982,136.7471],"confidence":1.0},"left_knee":{"xy_px":[300.27078,200.74969],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.1,"keypoints":{"left_hip":{"xy_px":[277.07842,147.3092],"confidence":1.0},"left_knee":{"xy_px":[306.60708,203.1258],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.133333,"keypoints":{"left_hip":{"xy_px":[269.26305,159.03226],"confidence":1.0},"left_knee":{"xy_px":[313.63984,205.76309],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.166667,"keypoints":{"left_hip":{"xy_px":[262.22164,169.59437],"confidence":1.0},"left_knee":{"xy_px":[319.97614,208.1392],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.2,"keypoints":{"left_hip":{"xy_px":[257.34884,176.90357],"confidence":1.0},"left_knee":{"xy_px":[324.36099,209.78352],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.233333,"keypoints":{"left_hip":{"xy_px":[255.60976,179.5122],"confidence":1.0},"left_knee":{"xy_px":[325.92593,210.37037],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.266667,"keypoints":{"left_hip":{"xy_px":[257.34884,176.90357],"confidence":1.0},"left_knee":{"xy_px":[324.36099,209.78352],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.3,"keypoints":{"left_hip":{"xy_px":[262.22164,169.59437],"confidence":1.0},"left_knee":{"xy_px":[319.97614,208.1392],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.333333,"keypoints":{"left_hip":{"xy_px":[269.26305,159.03226],"confidence":1.0},"left_knee":{"xy_px":[313.63984,205.76309],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.366667,"keypoints":{"left_hip":{"xy_px":[277.07842,147.3092],"confidence":1.0},"left_knee":{"xy_px":[306.60708,203.1258],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.4,"keypoints":{"left_hip":{"xy_px":[284.11982,136.7471],"confidence":1.0},"left_knee":{"xy_px":[300.27078,200.74969],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.433333,"keypoints":{"left_hip":{"xy_px":[288.99262,129.43789],"confidence":1.0},"left_knee":{"xy_px":[295.88592,199.10537],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}},
+      {"time_s":0.466667,"keypoints":{"left_hip":{"xy_px":[290.73171,126.82927],"confidence":1.0},"left_knee":{"xy_px":[294.32099,198.51852],"confidence":1.0},"left_ankle":{"xy_px":[302.35294,271.37255],"confidence":1.0}}}
+    ],
+    "right": [
+      {"time_s":0.0,"keypoints":{"left_hip":{"xy_px":[134.63415,126.82927],"confidence":1.0},"left_knee":{"xy_px":[136.2963,198.51852],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.033333,"keypoints":{"left_hip":{"xy_px":[132.89506,129.43789],"confidence":1.0},"left_knee":{"xy_px":[137.86123,199.10537],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.066667,"keypoints":{"left_hip":{"xy_px":[128.02226,136.7471],"confidence":1.0},"left_knee":{"xy_px":[142.24609,200.74969],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.1,"keypoints":{"left_hip":{"xy_px":[120.98086,147.3092],"confidence":1.0},"left_knee":{"xy_px":[148.58239,203.1258],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.133333,"keypoints":{"left_hip":{"xy_px":[113.16549,159.03226],"confidence":1.0},"left_knee":{"xy_px":[155.61515,205.76309],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.166667,"keypoints":{"left_hip":{"xy_px":[106.12408,169.59437],"confidence":1.0},"left_knee":{"xy_px":[161.95144,208.1392],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.2,"keypoints":{"left_hip":{"xy_px":[101.25128,176.90357],"confidence":1.0},"left_knee":{"xy_px":[166.3363,209.78352],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.233333,"keypoints":{"left_hip":{"xy_px":[99.5122,179.5122],"confidence":1.0},"left_knee":{"xy_px":[167.90123,210.37037],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.266667,"keypoints":{"left_hip":{"xy_px":[101.25128,176.90357],"confidence":1.0},"left_knee":{"xy_px":[166.3363,209.78352],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.3,"keypoints":{"left_hip":{"xy_px":[106.12408,169.59437],"confidence":1.0},"left_knee":{"xy_px":[161.95144,208.1392],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.333333,"keypoints":{"left_hip":{"xy_px":[113.16549,159.03226],"confidence":1.0},"left_knee":{"xy_px":[155.61515,205.76309],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.366667,"keypoints":{"left_hip":{"xy_px":[120.98086,147.3092],"confidence":1.0},"left_knee":{"xy_px":[148.58239,203.1258],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.4,"keypoints":{"left_hip":{"xy_px":[128.02226,136.7471],"confidence":1.0},"left_knee":{"xy_px":[142.24609,200.74969],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.433333,"keypoints":{"left_hip":{"xy_px":[132.89506,129.43789],"confidence":1.0},"left_knee":{"xy_px":[137.86123,199.10537],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}},
+      {"time_s":0.466667,"keypoints":{"left_hip":{"xy_px":[134.63415,126.82927],"confidence":1.0},"left_knee":{"xy_px":[136.2963,198.51852],"confidence":1.0},"left_ankle":{"xy_px":[145.4902,271.37255],"confidence":1.0}}}
+    ]
+  }
+}

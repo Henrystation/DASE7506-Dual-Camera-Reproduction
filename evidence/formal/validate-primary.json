@@ -1,0 +1,31 @@
+{
+  "cases": 40,
+  "data_version": "chang-v1-ff2a4c3efc1bb5fb947bff63ad8ff0db9fffc38c3d89ca85f342fcbf74eaaa9e",
+  "development_overlap_checked": true,
+  "keypoint_modes": [
+    "drift",
+    "dropout"
+  ],
+  "label_counts": {
+    "calibration_mismatch": 10,
+    "keypoint_fault": 10,
+    "normal": 10,
+    "sync_offset": 10
+  },
+  "rigs": 3,
+  "shift_frames": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "sources": 10,
+  "split": "test",
+  "unseen_test_rigs": [
+    "test-standard-1",
+    "test-standard-2",
+    "test-standard-3"
+  ]
+}
