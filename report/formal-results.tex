@@ -1,25 +1,29 @@
 \section{Held-out evaluation}
 The originally proposed test release was unavailable for this evaluation. We generated a replacement with the pinned synthetic generator and one fresh random seed. It contains ten new source motions and three unseen camera rigs, with ten clips per class. Its source motions and camera layouts are disjoint from both development releases. We froze the observations and the experimental configuration before running inference. The prediction process received the observation manifest, then the evaluator joined the separately stored reference labels to the saved outputs. The single-hypothesis variant remained a development experiment.
 
-\begin{center}\small\setlength{\tabcolsep}{4.4pt}
+\begin{table*}[!t]
+\caption{Each class has ten clips. Abstain and invalid are counts out of 40 per method. The one invalid record counts as both incorrect and an abstention.}
+\centering\footnotesize
 \begin{tabular}{lcccccccc}\hline
 Method & Correct & Normal & Timing & Calibration & Keypoint & Normal FP & Abstain & Invalid \\ \hline
 Rules & 34/40 & 10 & 6 & 10 & 8 & 0/10 & 4 & 0 \\
 Fixed-order Qwen & 32/40 & 10 & 4 & 10 & 8 & 0/10 & 6 & 1 \\
 Adaptive Qwen & 34/40 & 10 & 6 & 10 & 8 & 0/10 & 4 & 0 \\
-\hline\end{tabular}\end{center}
-\tablecap{3}{Each class has ten clips. Abstain and invalid are counts out of 40 per method. The one invalid record counts as both incorrect and an abstention.}
+\hline\end{tabular}
+\end{table*}
 
 Fixed-order Qwen had 1 rejected submission because the verdict differed from its first-ranked hypothesis.
 
-\begin{center}\small
+\begin{table}[!t]
+\caption{Controller wall time includes checks, generation and validation. Startup, warm-up and scoring are excluded. Rules make no model requests.}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}\hline
-Method & Checks / clip & Requests / clip & Reviewed clips & Seconds / clip \\ \hline
+Method & \shortstack{Checks /\\clip} & \shortstack{Requests /\\clip} & \shortstack{Reviewed\\clips} & \shortstack{Seconds /\\clip} \\ \hline
 Rules & 1.80 & 0.000 & 0 & 0.027 \\
 Fixed-order Qwen & 2.00 & 1.450 & 18 & 26.014 \\
 Adaptive Qwen & 1.85 & 3.125 & 11 & 41.036 \\
-\hline\end{tabular}\end{center}
-\tablecap{4}{Controller wall time includes checks, generation and validation. Startup, warm-up and scoring are excluded. Rules make no model requests.}
+\hline\end{tabular}
+\end{table}
 
 On paired cases, the adaptive policy corrected 2 fixed-policy errors and introduced 0 errors where the fixed policy was correct. It stopped after the shared first check on 6 clips, including 6 timing faults. After the shared first check it used the fixed second check and arguments on 34 clips and changed that check on 0. The first check differed on 0 clips.
 

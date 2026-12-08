@@ -76,3 +76,13 @@ python3 -X utf8 -B -m pose_diagnostics.dataset_validation --data outputs/rebuilt
 ```
 
 The same commands run in PowerShell with `py -3` in place of `python3`.
+
+## Build the paper
+
+The report uses the IEEEtran v1.8b LaTeX class in conference mode. With TeX Live and IEEEtran installed, build the PDF from `report/`:
+
+```sh
+mkdir -p ../outputs/paper
+pdflatex -interaction=nonstopmode -halt-on-error "-output-directory=../outputs/paper" paper.tex
+pdflatex -interaction=nonstopmode -halt-on-error "-output-directory=../outputs/paper" paper.tex
+```
