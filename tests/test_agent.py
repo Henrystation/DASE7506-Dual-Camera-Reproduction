@@ -18,6 +18,8 @@ run_agent = partial(protocol_run_agent, controller_settings={"semantic_guard": F
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE = read_json(ROOT / "examples/case-01.json")
+TOOLS_FILE = Path(os.environ.get("DASE7506_TOOLS_FILE", ROOT / "pose_diagnostics/tools.py"))
+DEVELOPMENT_MANIFEST = Path(os.environ.get("DASE7506_DEV_MANIFEST", ROOT / "data/development/manifest.json"))
 
 
 def check(name="scan_frame_offset", params=None, ranking=None):
@@ -251,22 +253,21 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual(create.call_args.args[0]["identity"], identity)
 
 
-@unittest.skipUnless(os.environ.get("DASE7506_TOOLS_FILE"), "Set DASE7506_TOOLS_FILE for real tools integration")
+@unittest.skipUnless(TOOLS_FILE.is_file(), "Real tools source required")
 class IntegrationTests(unittest.TestCase):
     def test_real_tool_results_replay_and_case_unchanged(self):
-        tools, original = load_tools(os.environ["DASE7506_TOOLS_FILE"]), deepcopy(CASE)
+        tools, original = load_tools(TOOLS_FILE), deepcopy(CASE)
         result = run_agent(CASE, MockModel(), tools)
         self.assertEqual(CASE, original)
         self.assertEqual(result["tool_calls"], 2)
         for item in result["trace"]:
             self.assertEqual(item["result"], tools.run_check(CASE, item["name"], item["params"]))
 
-    @unittest.skipUnless(os.environ.get("DASE7506_DEV_MANIFEST"), "Set DASE7506_DEV_MANIFEST for eight-case integration")
+    @unittest.skipUnless(DEVELOPMENT_MANIFEST.is_file(), "Development manifest required")
     def test_batch_eight_cases_no_labels_and_shared_modes(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "predictions"
-            result = run_batch(os.environ["DASE7506_DEV_MANIFEST"], "mock",
-                               os.environ["DASE7506_TOOLS_FILE"], out)
+            result = run_batch(DEVELOPMENT_MANIFEST, "mock", TOOLS_FILE, out)
             self.assertEqual(result["completed_predictions"], 24)
             for mode in ("active", "fixed", "active_single"):
                 records = [json.loads(line) for line in (out / f"{mode}.jsonl").read_text().splitlines()]

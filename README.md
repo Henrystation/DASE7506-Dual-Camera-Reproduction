@@ -24,6 +24,8 @@ The command hashes the release files and the original formal-run code, joins ref
 
 To verify the two development sets reported in the abstract, run `python3 -X utf8 -B -m scripts.replay_development_archive` (or use `py -3` on Windows). It independently scores the [archived predictions](development_archive/) and reproduces all three **8/8** results per set and **88** matching tool citations in total.
 
+To run the code tests, use `python3 -X utf8 -B -m unittest discover -s tests -v` (or `py -3` on Windows). The tests use the data and deterministic fixtures in this repository.
+
 | Artifact | Location |
 | --- | --- |
 | Inference-only holdout observations | [`data/test/observations/manifest.json`](data/test/observations/manifest.json) and `cases/` |
@@ -47,6 +49,8 @@ py -3 -X utf8 -B scripts/reproduce_public.py infer --server-exe .runtime/llama-b
 ```
 
 The setup script verifies the two official release archives. The inference command also checks that `llama-server.exe` has the original executable SHA-256 (`a41e1f09439d7ccdd5f43acd53aa410eedadf17961765fb11a145242759a8167`). [CUDA backend archive](https://github.com/ggml-org/llama.cpp/releases/download/b8185/llama-b8185-bin-win-cuda-12.4-x64.zip) · [CUDA runtime archive](https://github.com/ggml-org/llama.cpp/releases/download/b8185/cudart-llama-bin-win-cuda-12.4-x64.zip)
+
+On Windows, place the checkout, model file and output on the same drive so the frozen run can record their relative paths.
 
 **Linux with NVIDIA CUDA**
 

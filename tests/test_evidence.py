@@ -217,15 +217,15 @@ class BridgeTests(unittest.TestCase):
         try:
             install(experiment)
             self.assertIs(experiment.run_model, run_model)
-            with tempfile.TemporaryDirectory() as folder:
+            with tempfile.TemporaryDirectory(dir=ROOT) as folder:
                 folder = Path(folder)
                 cfg = read_json(ROOT / "configs/evaluation-integration.json")
                 cfg["weight_files"] = []  # This test never loads or evaluates an LLM.
                 config = folder / "config.json"
                 config.write_text(json.dumps(cfg), encoding="utf8")
                 frozen = folder / "freeze.json"
-                manifest = Path(os.environ.get("DASE7506_DEV_MANIFEST", ROOT / ".integration/data/data/development/manifest.json"))
-                toolfile = Path(os.environ.get("DASE7506_TOOLS_FILE", ROOT / ".integration/tools/pose_diagnostics/tools.py"))
+                manifest = Path(os.environ.get("DASE7506_DEV_MANIFEST", ROOT / "data/development/manifest.json"))
+                toolfile = Path(os.environ.get("DASE7506_TOOLS_FILE", ROOT / "pose_diagnostics/tools.py"))
                 experiment.freeze(config, manifest, toolfile, frozen)
                 record, _, _ = experiment.verify_frozen(frozen)
                 self.assertEqual(record["controller"]["entry"], CONTROLLER_ID)

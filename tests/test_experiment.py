@@ -10,13 +10,13 @@ from pose_diagnostics.evaluation_io import dump, file_hash, load_cases, load_too
 from pose_diagnostics.experiment import freeze, run, validate_configuration, verify_frozen
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS_FILE = os.environ.get('DASE7506_TOOLS_FILE')
+TOOLS_FILE = Path(os.environ.get('DASE7506_TOOLS_FILE', ROOT / 'pose_diagnostics/tools.py'))
 
 
-@unittest.skipUnless(TOOLS_FILE, 'Set DASE7506_TOOLS_FILE to run real tool integration checks')
+@unittest.skipUnless(TOOLS_FILE.is_file(), 'Real tools source required')
 class ExperimentTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
+        self.temp = tempfile.TemporaryDirectory(dir=ROOT)
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.data = prepare(ROOT / 'examples/case-01.json', self.root / 'data')
